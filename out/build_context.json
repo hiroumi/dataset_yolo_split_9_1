@@ -1,0 +1,224 @@
+{
+  "toolchain_version": "3.3",
+  "toolchain_commit": "3cdead5e",
+  "target_platform": "AX620E",
+  "cfg": {
+    "input": "runs/detect/train/weights/best.onnx",
+    "output_dir": "out",
+    "target_hardware": "AX620E",
+    "quant": {
+      "input_configs": [
+        {
+          "tensor_name": "images",
+          "calibration_dataset": "./calibration.tar",
+          "calibration_size": 100,
+          "calibration_mean": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "calibration_std": [
+            255.0,
+            255.0,
+            255.0
+          ],
+          "calibration_format": "Image"
+        }
+      ],
+      "conv_bias_data_type": "S32",
+      "refine_weight_threshold": 1e-06,
+      "smooth_quant_threshold": 0.2,
+      "smooth_quant_strength": 0.6,
+      "ln_scale_data_type": "FP32",
+      "layer_configs": [],
+      "calibration_method": "MinMax",
+      "precision_analysis": false,
+      "precision_analysis_method": "PerLayer",
+      "precision_analysis_mode": "Reference",
+      "highest_mix_precision": false,
+      "enable_smooth_quant": false,
+      "transformer_opt_level": 0,
+      "input_sample_dir": "",
+      "check": 0,
+      "disable_auto_refine_scale": false,
+      "enable_easy_quant": false,
+      "disable_quant_optimization": false
+    },
+    "output_processors": [
+      {
+        "tensor_name": "output0",
+        "output_dtype": "FP32",
+        "tensor_layout": "DefaultLayout",
+        "dst_perm": []
+      }
+    ],
+    "compiler": {
+      "check": 0,
+      "check_rtol": 1e-05,
+      "check_cosine_simularity": 0.999,
+      "static_batch_sizes": [],
+      "check_tensor_black_list": [],
+      "sub_configs": [],
+      "start_tensor_names": [],
+      "end_tensor_names": []
+    },
+    "debug": {
+      "stride_ios": [],
+      "pre_post_process_test": false,
+      "axe_test": false,
+      "dump_frontend_graph": false,
+      "ignore_onnx_opt_check": false,
+      "disable_check_reference": false,
+      "save_debug_field": false,
+      "dump_symbol_table": false,
+      "quant_static_reshape_pass": false,
+      "quant_axmodel_check": false,
+      "quant_axmodel_output_simularity_thres": 0.0,
+      "default_quant_dataset": "",
+      "precision_analysis_start_tensors": [],
+      "precision_analysis_end_tensors": [],
+      "disable_compiler": false,
+      "compiler_enable_inplace": false,
+      "compiler_enable_slice_mode": false,
+      "compiler_dump_debug_data": false,
+      "compiler_regen_batch_gt": false,
+      "compiler_no_batch": false,
+      "dump_op_groups": false,
+      "disable_auto_set_extremum_op_fp32": false,
+      "ocm_size": 0.0,
+      "single_eu_io": false,
+      "dump_op_groups_tag": ""
+    },
+    "output_name": "",
+    "work_dir": "",
+    "model_type": "ONNX",
+    "npu_mode": "NPU1",
+    "input_shapes": "",
+    "input_processors": [],
+    "const_processors": [],
+    "op_processors": [],
+    "quant_op_processors": []
+  },
+  "axmodel_extra": {
+    "tensor_extras": [
+      {
+        "name": "images",
+        "layout": "DefaultLayout",
+        "color_space": "AutoColorSpace",
+        "enable_stride": false,
+        "group_index": 0
+      },
+      {
+        "name": "output0",
+        "layout": "DefaultLayout",
+        "color_space": "AutoColorSpace",
+        "enable_stride": false,
+        "group_index": 0
+      }
+    ],
+    "version": "1",
+    "subgraphs": [
+      {
+        "name": "subgraph_npu_0",
+        "dotneus": [
+          {
+            "neu_key": "subgraph_npu_0_b1_neu",
+            "batch": 1,
+            "extra_inputs": [
+              {
+                "name": "params",
+                "const_data_key": "npu_0_params",
+                "type": "DotNeuInputConst",
+                "dyn_param_expr_key": ""
+              }
+            ]
+          }
+        ],
+        "type": "NPUDotNeu"
+      }
+    ],
+    "build_info": {
+      "static_batch_sizes": [],
+      "max_dynamic_batch_size": 0,
+      "npu_mode": "NPU1",
+      "dot_neu_compress_method": "DotNeuCompressMethodFlat"
+    },
+    "hardware_type": "AX620E"
+  },
+  "build_start": 1770544705.591715,
+  "build_time": 81.20473885536194,
+  "input_model_size": 12265995,
+  "macs": 4041907200,
+  "compiled_model_size": 3742606,
+  "input_model": "/workspace/runs/detect/train/weights/best.onnx",
+  "work_dir": "/workspace/out",
+  "output_dir": "/workspace/out",
+  "output_model": "/workspace/out/compiled.axmodel",
+  "npu_mode": 0,
+  "npu_mode_str": "NPU1",
+  "quant_dir": "/workspace/out/quant",
+  "onnx_model_check": false,
+  "frontend_dir": "/workspace/out/frontend",
+  "random_seed": 4250717280,
+  "stride_ios": [],
+  "compiler_dir": "/workspace/out/compiler",
+  "compiler_extra_input_shapes": [],
+  "compiler_static_batchs": [],
+  "compiler_max_dynamic_batch": 0,
+  "compiler_batch_sizes": [],
+  "enable_compiler_check": false,
+  "dump_npu_case": false,
+  "dump_npu_trace": false,
+  "gen_neusight": false,
+  "compress_mcode": true,
+  "code": "Success",
+  "error_msg": "",
+  "axe_code": "NotRunning",
+  "axe_error_msg": "",
+  "io_info": "images:[1,3,640,640],FP32;output0:[1,6,8400],FP32",
+  "subgraphs": [
+    {
+      "group_index": 0,
+      "index": 0,
+      "type": "NPU",
+      "macs": 4041907200,
+      "npu_graph_info": {
+        "estimated_cycles": 8435741,
+        "mcode_bytes": 607344,
+        "param_bytes": 3133348,
+        "input_bytes": 4915208,
+        "output_bytes": 201600,
+        "swap_bytes": 2457600,
+        "ddr_read_bytes": 27103840,
+        "ddr_write_bytes": 14328000,
+        "unchunked_timestamp": 0,
+        "chunked_timestamp": 0,
+        "ocm_bytes": 0,
+        "eu_kinds": [
+          "CONV",
+          "CONV",
+          "TENG",
+          "SDMA"
+        ],
+        "eu_jobs": [
+          701,
+          687,
+          1758,
+          1470
+        ],
+        "eu_cycles": [
+          2858254,
+          2896644,
+          4746067,
+          6385288
+        ],
+        "eu_duty_cycles": [
+          0.3388266117207869,
+          0.3433774860523472,
+          0.5626139899195028,
+          0.7569326038310344
+        ]
+      }
+    }
+  ]
+}

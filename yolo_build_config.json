@@ -1,0 +1,15 @@
+{
+  "model_type": "ONNX",
+  "quant": {
+    "input_configs": [
+      {
+        "tensor_name": "images",
+        "calibration_dataset": "./calibration.tar",
+        "calibration_size": 100,
+        "calibration_mean": [0.0, 0.0, 0.0],
+        "calibration_std": [255.0, 255.0, 255.0]
+      }
+    ],
+    "calibration_method": "MinMax"
+  }
+}

@@ -1,0 +1,101 @@
+cpu_backend_settings {
+  onnx_setting {
+    mode: DISABLED
+  }
+  axe_setting {
+    mode: ENABLED
+    axe_param {
+      optimize_slim_model: true
+    }
+  }
+}
+tasks {
+  name: "task_0"
+  neuwizard_conf {
+    global_conf {
+      target_hardware: TARGET_HARDWARE_AX620
+    }
+    task_conf {
+      input_path: "/data/out/frontend/optimized_compat_op13_ir6.onnx"
+      output_path: "/data/out_joint/model.lava_joint"
+      output_type: OUTPUT_TYPE_JOINT_LAVA_AXE
+    }
+    operator_conf {
+      input_conf_items {
+        selector {
+          op_name: "images"
+        }
+        attributes {
+          input_modifications {
+            dimension_permutation_preprocess {
+              dimensions: 0
+              dimensions: 3
+              dimensions: 1
+              dimensions: 2
+            }
+          }
+        }
+      }
+    }
+    dataset_conf_train {
+      dataset_conf_items {
+        resize_conf {
+        }
+      }
+    }
+    dataset_conf_calibration {
+      type: DATASET_TYPE_TAR
+      dataset_conf_items {
+        path: "/data/dataset_calib/calib_200.tar"
+        resize_conf {
+        }
+      }
+    }
+    dataset_conf_error_measurement {
+      dataset_conf_items {
+        resize_conf {
+        }
+      }
+    }
+  }
+  pulsar_conf {
+    batch_size: 1
+    ax620_virtual_npu: AX620_VIRTUAL_NPU_MODE_111
+    output_dir: "/data"
+  }
+  input_model_items {
+    model {
+      path: "/data/out/frontend/optimized_compat_op13_ir6.onnx"
+      type: MODEL_TYPE_ONNX
+      input_tensors {
+        tensor_name: "images"
+        color_space: TENSOR_COLOR_SPACE_RGB
+        data_type: FLOAT32
+        tensor_layout: NCHW
+      }
+    }
+  }
+  output_model_items {
+    model {
+      path: "/data/out_joint/yolov8n.joint"
+      type: MODEL_TYPE_JOINT
+    }
+  }
+  target_hardware: TARGET_HARDWARE_AX620
+  cpu_backend_settings {
+    onnx_setting {
+      mode: DISABLED
+    }
+    axe_setting {
+      mode: ENABLED
+      axe_param {
+        optimize_slim_model: true
+      }
+    }
+  }
+  cpu_affine_json {
+    mode: PATH_MODE_ABS
+  }
+}
+input_task_names: "task_0"
+output_task_names: "task_0"

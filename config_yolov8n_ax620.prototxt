@@ -1,0 +1,34 @@
+input_type: INPUT_TYPE_ONNX
+output_type: OUTPUT_TYPE_JOINT
+
+target_hardware: TARGET_HARDWARE_AX620
+
+cpu_backend_settings {
+  onnx_setting { mode: DISABLED }
+  axe_setting {
+    mode: ENABLED
+    axe_param { optimize_slim_model: true }
+  }
+}
+
+# ONNX input 그대로 (float32 NCHW)
+src_input_tensors {
+  tensor_name: "images"
+  tensor_layout: NCHW
+  data_type: FLOAT32
+  color_space: TENSOR_COLOR_SPACE_RGB
+}
+
+# PTQ calibration dataset
+neuwizard_conf {
+  dataset_conf_calibration {
+    path: "dataset_calib/calib_200.tar"
+    type: DATASET_TYPE_TAR
+  }
+}
+
+pulsar_conf {
+  ax620_virtual_npu: AX620_VIRTUAL_NPU_MODE_111
+  batch_size: 1
+  debug: false
+}
